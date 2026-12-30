@@ -1,95 +1,77 @@
-# BUS 393 Final Project: Airline Booking Database
+# Airline Booking Database & Revenue Analysis
 
-**Team:** Christina Balingit, Maya V. Karl, Marshall Moore, Arturo Ordaz-Gutiérrez, Courtney Yuen
+**MySQL · Python · Relational modeling · Revenue reconciliation**
 
-## Overview
+A booking can cover several tickets, but a payment belongs to the booking. How much money can we attribute to each route without counting the same payment twice?
 
-This project builds a MySQL database for an airline booking platform. It covers the full booking process: a customer makes a booking, passengers get assigned to flights, seats and luggage get added, and payment gets recorded. The database has 13 tables and includes a passenger supertype/subtype hierarchy, a ternary relationship, and a self-referencing customer table.
+## Key findings
 
-## Design Questions
+The original ticket join overstated paid receipts by **$34,670.03 (8.1%)**. It repeated 155 payments with multiple matching tickets and dropped 152 payments without a ticket. The corrected analysis preserves all 939 paid records.
 
-**Primary:** How do you model a booking system where one ticket ties together a specific passenger, a specific flight, and a specific booking, while keeping the data normalized?
+![Unadjusted join of $462,638.47 compared with $427,968.44 in paid receipts](images/results.svg)
 
-**Secondary:** How do you handle passengers who are different types (adult, minor, employee) without repeating a bunch of nullable columns in one table?
+## Data and methods
 
-## Methods
+The [14 sample CSVs](data/) include 1,000 customers, 300 flights, 1,000 bookings and 1,000 ticket records. The [schema](sql/schema.sql) separates customer, passenger and payment records. Each ticket links one passenger to one flight and booking.
 
-- **Schema:** 13 tables covering customers, airlines, airports, routes, flights, bookings, passengers, payments, luggage, and seat assignments
-- **Passenger hierarchy:** One `passenger` supertype with three disjoint subtypes, `adult_passenger`, `minor_passenger`, `employee_passenger`, enforced with a `CHECK` constraint
-- **Ternary relationship:** `booking_flight` links one booking, one flight, and one passenger; each row is one ticket
-- **Unary relationship:** a self-referencing `referred_by` foreign key on `customer` tracks referrals
-- **Data load:** a Python script reads 14 CSV files and loads them into MySQL in foreign-key order
-
-## Key Design Decisions
-
-- Removed a separate `referral` entity that had no real attributes of its own; collapsed it into the `referred_by` column on `customer`
-- Replaced one flat passenger table with 7 mostly-null columns with a proper supertype/subtype split, so every column is always meaningful
-- All tables are in third normal form; no partial or transitive dependencies
-
-## Project Structure
-
-| File | Purpose |
-|------|---------|
-| `airline_booking_schema.sql` | CREATE TABLE statements for all 13 tables |
-| `queries.sql` | Analytical queries: 7 final graded queries, plus 15 exploratory ones |
-| `load_database.py` | Python script that builds the schema and loads the CSV data |
-| `data/` | 14 CSV files, one per table |
-| `docs/` | ERD and design notes |
-
-## Queries
-
-`queries.sql` has two parts.
-
-**Final graded queries (7):** the exact queries submitted for grading, with confirmed output. These cover total revenue by route, the pilot with the most flights, flight occupancy, average passenger age, seat lookups, and ticket price comparisons.
-
-**Exploratory queries (15):** the fuller set drafted while building the project. These include subqueries on customer spending and route revenue.
-
-Example, total revenue by route:
-
-```sql
-SELECT orig.airport_code AS origin, dest.airport_code AS destination,
-    SUM(p.amount_paid) AS total_revenue
-FROM payment p
-    JOIN booking b
-    JOIN booking_flight bf
-    JOIN flight f
-    JOIN route r
-    JOIN airport orig
-    JOIN airport dest
-ON p.booking_id = b.booking_id
-    AND b.booking_id = bf.booking_id
-    AND bf.flight_id = f.flight_id
-    AND f.route_id = r.route_id
-    AND r.origin_airport_id = orig.airport_id
-    AND r.destination_airport_id = dest.airport_id
-WHERE p.payment_status = 'Paid'
-GROUP BY orig.airport_code, dest.airport_code
-ORDER BY total_revenue DESC;
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ BOOKING : makes
+    BOOKING ||--o{ PAYMENT : receives
+    BOOKING ||--o{ BOOKING_FLIGHT : contains
+    PASSENGER ||--o{ BOOKING_FLIGHT : holds
+    FLIGHT ||--o{ BOOKING_FLIGHT : serves
+    ROUTE ||--o{ FLIGHT : defines
 ```
 
-## Implementation
+[Full ERD](docs/erd.pdf) · [Logical model](docs/logical-model.pdf)
 
-- `VARCHAR` and `DATE` for names, emails, and dates
-- `DECIMAL(10,2)` for all monetary values: ticket prices, fees, payments
-- `AUTO_INCREMENT` on all primary keys
-- `CHECK` constraint on `passenger_type` to enforce the disjoint subtype rule
-- `DEFAULT NULL` on `referred_by` and `customer_id` for optional foreign keys
-- `INSERT IGNORE` in the loader so re-running the script doesn't throw duplicate key errors
-- Foreign key checks disabled during load, then re-enabled, so load order is more flexible
+The [analysis](sql/analysis.sql) splits each paid amount evenly across linked tickets. It assigns leftover cents in ticket ID order and keeps unmatched payments in a separate bucket. A second query [checks each payment](sql/validation.sql) against the sum of its allocations. The same checks flag passengers with missing, conflicting or mismatched subtype records.
 
-## Requirements
+## Results
 
-- MySQL
-- Python 3
-- `mysql-connector-python`
+| Measure | Sample result |
+|---|---:|
+| Paid receipts | $427,968.44 |
+| Assigned to routes | $351,263.32 |
+| Unmatched | $76,705.12 |
+| Unexplained difference | $0.00 |
+| Customers with multiple confirmed bookings among those with at least one | 39.22% |
 
-## Notes
+JFK to Honolulu ranked first by allocated receipts ($28,565.59), followed by Los Angeles to Miami ($17,334.86). The SQL also compares observed months with `LAG`, identifies the top spending decile with `NTILE`, and calculates cancellation rates for bookings linked to airlines.
 
-- Sample data: 1,000+ customers, 300 flights, 2,100+ booking-flight records
-- Passenger table has 25 rows split across the three subtypes: 12 adult, 3 minor, 10 employee
-- Set your MySQL credentials as environment variables before running the loader:
-  ```
-  export DB_HOST=localhost
-  export DB_USER=root
-  export DB_PASSWORD=your_password
-  ```
+## Interpretation and limitations
+
+Investigate the 152 unmatched payments before using route rankings for planning. Equal allocation is an estimate. An airline would ideally supply ticket-level payment amounts, fee allocations and refunds. The sample does not establish actual airline profitability. The schema checks passenger type labels, while the validation query checks membership across subtype tables.
+
+## Reproduce the analysis
+
+Run from the repository root with Python 3.11+.
+
+```bash
+python3 scripts/check.py
+```
+
+This offline check uses the Python standard library and in-memory SQLite. It removes MySQL's auto-increment modifier, loads all CSVs with foreign keys enabled, runs the analysis and checks the totals against the sample.
+
+For MySQL 8.0.16+ use a dedicated development instance and an account with database, table and view creation privileges. Set the variables shown in [.env.example](.env.example) in your shell. The loader reads the environment directly.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export DB_HOST=localhost DB_USER=airline_demo
+read -rs DB_PASSWORD
+export DB_PASSWORD
+python scripts/load_database.py
+mysql -h "$DB_HOST" -u "$DB_USER" -p airline_booking < sql/analysis.sql
+mysql -h "$DB_HOST" -u "$DB_USER" -p airline_booking < sql/validation.sql
+```
+
+The [loader](scripts/load_database.py) stops if the database exists. **Only use `--reset` on a disposable instance. It deletes and recreates the entire airline_booking database.**
+
+## Project background
+
+Cal Poly SLO · BUS 393 · Christina Balingit, Maya V. Karl, Marshall Moore, Arturo Ordaz-Gutiérrez and Courtney Yuen.
+
+[Original reports](reports/) and [course queries](reports/original-queries.sql) preserve the initial submission, including the old revenue calculation and column names. Use the current [SQL directory](sql/) for analysis.
