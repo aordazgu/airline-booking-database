@@ -1,21 +1,209 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 278" width="820" height="278" font-family="Arial, sans-serif" fill="#16324b">
-<rect width="820" height="278" rx="12" fill="#f4f7fa"/>
-<text x="24" y="36" font-size="23" font-weight="bold">Where the payments went</text>
-<text x="24" y="63" font-size="15" fill="#47617b">Sample receipts in USD   /   Assigned and unmatched amounts sum to the paid total.</text>
-<text x="24" y="104" font-size="16">Unadjusted join</text>
-<rect x="227" y="88" width="450" height="20" rx="4" fill="#dfe7ee"/>
-<rect x="227" y="88" width="416.37" height="20" rx="4" fill="#a94c23"/>
-<text x="796" y="104" font-size="16" text-anchor="end" font-weight="bold">$462,638.47</text>
-<text x="24" y="146" font-size="16">Paid total</text>
-<rect x="227" y="130" width="450" height="20" rx="4" fill="#dfe7ee"/>
-<rect x="227" y="130" width="385.17" height="20" rx="4" fill="#627f9a"/>
-<text x="796" y="146" font-size="16" text-anchor="end" font-weight="bold">$427,968.44</text>
-<text x="24" y="188" font-size="16">Assigned to routes</text>
-<rect x="227" y="172" width="450" height="20" rx="4" fill="#dfe7ee"/>
-<rect x="227" y="172" width="316.14" height="20" rx="4" fill="#00796d"/>
-<text x="796" y="188" font-size="16" text-anchor="end" font-weight="bold">$351,263.32</text>
-<text x="24" y="230" font-size="16">Unmatched</text>
-<rect x="227" y="214" width="450" height="20" rx="4" fill="#dfe7ee"/>
-<rect x="227" y="214" width="69.03" height="20" rx="4" fill="#a94c23"/>
-<text x="796" y="230" font-size="16" text-anchor="end" font-weight="bold">$76,705.12</text>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="659.27952pt" height="338.87952pt" viewBox="0 0 659.27952 338.87952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 338.87952 
+L 659.27952 338.87952 
+L 659.27952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 70.555625 292.034832 
+L 643.43952 292.034832 
+L 643.43952 45.9975 
+L 70.555625 45.9975 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="141.195" y="306.63327" transform="rotate(-0 141.195 306.63327)">Original join</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(240.036819 307.634247)">Remove duplicate</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(268.352444 319.6362)">counts</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(389.260669 307.634247)">Add unmatched</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(404.053638 319.6362)">payments</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="572.800145" y="306.63327" transform="rotate(-0 572.800145 306.63327)">Paid receipts</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 70.555625 292.034832 
+L 643.43952 292.034832 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="63.555625" y="295.834051" transform="rotate(-0 63.555625 295.834051)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 70.555625 244.260593 
+L 643.43952 244.260593 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="63.555625" y="248.059812" transform="rotate(-0 63.555625 248.059812)">$100,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 70.555625 196.486354 
+L 643.43952 196.486354 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="63.555625" y="200.285573" transform="rotate(-0 63.555625 200.285573)">$200,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 70.555625 148.712115 
+L 643.43952 148.712115 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="63.555625" y="152.511333" transform="rotate(-0 63.555625 152.511333)">$300,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 70.555625 100.937875 
+L 643.43952 100.937875 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="63.555625" y="104.737094" transform="rotate(-0 63.555625 104.737094)">$400,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <path d="M 70.555625 53.163636 
+L 643.43952 53.163636 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="63.555625" y="56.962855" transform="rotate(-0 63.555625 56.962855)">$500,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 96.595802 292.034832 
+L 185.794199 292.034832 
+L 185.794199 71.012823 
+L 96.595802 71.012823 
+z
+" clip-path="url(#p41a8f0367f)" style="fill: #506882"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 240.464184 124.221453 
+L 329.66258 124.221453 
+L 329.66258 71.012823 
+L 240.464184 71.012823 
+z
+" clip-path="url(#p41a8f0367f)" style="fill: #b44b34"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 384.332565 124.221453 
+L 473.530961 124.221453 
+L 473.530961 87.576166 
+L 384.332565 87.576166 
+z
+" clip-path="url(#p41a8f0367f)" style="fill: #24816b"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 528.200946 292.034832 
+L 617.399343 292.034832 
+L 617.399343 87.576166 
+L 528.200946 87.576166 
+z
+" clip-path="url(#p41a8f0367f)" style="fill: #263e59"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 185.794199 71.012823 
+L 240.464184 71.012823 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #737373; stroke-width: 1.4"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 329.66258 124.221453 
+L 384.332565 124.221453 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #737373; stroke-width: 1.4"/>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 473.530961 87.576166 
+L 528.200946 87.576166 
+" clip-path="url(#p41a8f0367f)" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #737373; stroke-width: 1.4"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 70.555625 292.034832 
+L 643.43952 292.034832 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #506882" x="141.195" y="64.012823" transform="rotate(-0 141.195 64.012823)">$462,638.47</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #b44b34" x="285.063382" y="64.012823" transform="rotate(-0 285.063382 64.012823)">−$111,375.15</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #24816b" x="428.931763" y="80.576166" transform="rotate(-0 428.931763 80.576166)">+$76,705.12</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #263e59" x="572.800145" y="80.576166" transform="rotate(-0 572.800145 80.576166)">$427,968.44</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 16px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="70.555625" y="27.9975" transform="rotate(-0 70.555625 27.9975)">Reconciling booking payments</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p41a8f0367f">
+   <rect x="70.555625" y="45.9975" width="572.883895" height="246.037332"/>
+  </clipPath>
+ </defs>
 </svg>
